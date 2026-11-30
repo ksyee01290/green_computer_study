@@ -158,7 +158,6 @@ with tab3:
             f"총 거래 건수는 **{len(all_rows)}건**, 총판매 수량은 **{total_summary['quantity']:,}개**입니다."
     }
 
-    #2.1 빈리스트 초기화
     if "messages" not in st.session_state:
         st.session_state.messages = []
         st.session_state.messages.append({
@@ -192,52 +191,241 @@ with tab3:
                     break
         st.session_state.messages.append({"role": "user", "content": question})
         st.session_state.messages.append({"role": "assistant", "content": reply})
-    #2 출력부분
+
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.write(message["content"])
 
+#========================================================================================
+
 with tab4:
-   
-    art1,art2 = st.tabs(["물품 관리","물품 대여"])
+    if "stock" not in st.session_state:
+        st.session_state.stock = []
+    if "rental" not in st.session_state:
+        st.session_state.rental = []
+        
+    stock = st.session_state.stock
+    rental = st.session_state.rental
+
+    art1, art2 = st.tabs(["물품 관리", "물품 대여"])
     with art1:
-        ma1,ma2,ma3= st.tabs(["물품 추가","물품 삭제","물품 수정"])
+
+        ma1, ma2, ma3 = st.tabs(["물품 추가", "물품 삭제", "물품 수정"])
+
         with ma1:
             st.subheader("물품추가/조회")
-            s_name = st.text_input("상품명 (1~40자)")
-                    
+
             with st.form("add_form", clear_on_submit=True):
-                sc1, sc2, sc3= st.columns(3)
+                s_name = st.text_input("상품명 (1~40자)")
+
+                sc1, sc2, sc3 = st.columns(3)
                 with sc1:
-                    s_id = sc1.number_input("id",min_value=1, max_value=1000, value=1)
+                    s_id = st.number_input("id", min_value=1, max_value=1000, value=1)
                 with sc2:
-                    s_qty = sc2.number_input("수량", min_value=1, max_value=1000, value=1)
+                    s_qty = st.number_input("수량", min_value=1, max_value=1000, value=1)
                 with sc3:
-                    s_price = sc3.number_input("단가", min_value=1000, max_value=10_000_000, value=5000, step=500)
+                    s_price = st.number_input("단가", min_value=1000, max_value=10_000_000, value=5000, step=500)
+
                 submitted_add = st.form_submit_button("재고 추가")
 
-
             if submitted_add:
+
                 sub_name = s_name.strip()
                 if not sub_name or len(sub_name) > 40:
                     st.error("상품명은 공백 제외 1~40글자로 입력하세요.")
                 else:
-                    posorder.append({"id": int(s_id), "product": sub_name, "quantity": int(s_qty), "price":int(s_price)})
-                    st.success(f"{sub_name ,s_id} {s_qty}개 (총{s_qty * s_price:,}원) 주문이 등록되었습니다! 대시보드 탭에서 확인하세요.")
+                    id_check = False
+                    for item in stock:
+                        if item["id"] == s_id:
+                            id_check = True
+                            break
+
+                    if id_check:
+                        st.error("이미 사용 중인 ID입니다.")
+                    else:
+                        stock.append({"id": int(s_id),"product": sub_name,"quantity": int(s_qty),"price": int(s_price)})
+                        st.success(f"{sub_name} 재고 {s_qty}개가 등록되었습니다.")
+
+            st.subheader("현재 재고 목록")
+            if stock:
+                st.dataframe(stock, use_container_width=True)
+            else:
+                st.info("등록된 물품이 없습니다.")
 
         with ma2:
             st.subheader("물품삭제")
+
             with st.form("del_form", clear_on_submit=True):
+                del_id = st.number_input("삭제할 물품 ID", min_value=1, max_value=1000, value=1)
                 submitted_del = st.form_submit_button("재고 삭제")
+                
+            if submitted_del:
+                found = False
+                for item in stock:
+                    if item["id"] == del_id:
+                        stock.remove(item)
+                        found = True
+                        break
+                    
+                if found:
+                    st.success("물품이 삭제되었습니다.")
+                    st.dataframe(stock, use_container_width=True)
+                else:
+                    st.error("물품을 찾을수없습니다.")
 
         with ma3:
             st.subheader("물품수정")
+
             with st.form("ret_form", clear_on_submit=True):
+                cor_id = st.number_input("수정할 물품 ID", min_value=1, max_value=1000, value=1)
+                
+                cor_name = st.text_input("수정할 상품명")
+                cor_qty = st.number_input("수정할 수량", min_value=1, max_value=1000, value=1)
+                cor_price = st.number_input("수정할 단가", min_value=1000, max_value=10_000_000, value=5000, step=500)
+                
                 submitted_cor = st.form_submit_button("재고 수정")
+            
+            if submitted_cor:
+                found = False
+                for item in stock:
+                    if item["id"] == cor_id:
+                        item["product"] = cor_name.strip()
+                        item["quantity"] = int(cor_qty)
+                        item["price"] = int(cor_price)
+                        
+                        found = True
+                        break
+                
+                if found:
+                    st.success("물품 정보가 수정되었습니다.")
+                    st.dataframe(stock, use_container_width=True)
+                else:
+                    st.error("물품을 찾을수 없습니다.")
 
     with art2:
-        ret1,ret2 = st.tabs(["금액안내","대여/반납"])
+
+        ret1, ret2, ret3 = st.tabs(["금액안내", "대여/반납", "대여목록"])
+
         with ret1:
             st.subheader("금액안내")
+
         with ret2:
-            st.subheader("대여/반납")
+            st.subheader("물품대여")
+            submitted_rental = False
+            
+            with st.form("rental_form", clear_on_submit=True):
+                r_name = st.text_input("대여자 이름: ")
+                
+                product_list = []
+                
+                for item in stock:
+                    product_list.append(item["product"])
+                    
+                if product_list:
+                    r_product = st.selectbox("대여 물품", product_list)
+                    
+                    r_qty = st.number_input("대여 수량", min_value=1, max_value=1000, value=1)
+                    submitted_rental = st.form_submit_button("대여 신청")
+                else:
+                    st.info("등록된 물품이 없습니다.")
+                    submitted_rental = False
+            
+            if submitted_rental:
+                r_name = r_name.strip()
+                
+                if not r_name:
+                    st.error("대여자 이름을 입력하세요.")
+                    
+                else:
+                    for item in stock:
+                        if item["product"] == r_product:
+                            if item["quantity"] >= r_qty:
+                                item["quantity"] -= int(r_qty)
+                                
+                                rental.append({"id": len(rental)+1, "name": r_name, "product": r_product, "quantity": int(r_qty), "status": "대여중"})
+                                st.success(f"{r_name}님이 {r_product}{r_qty}개를 대여했습니다.")
+                            else:
+                                st.error("재고 수량이 부족합니다.")
+                            break
+        with ret3:
+            st.subheader("대여 목록")
+            if rental:
+                st.dataframe(rental, use_container_width=True)
+            else:
+                st.info("대여 내역이 없습니다.")
+            
+            st.divider()
+            
+            st.subheader("물품 반납")
+            with st.form("return_form", clear_on_submit=True):
+                return_id = st.number_input("반납할 대여 번호", min_value=1, max_value=1000, value=1)
+                submitted_return = st.form_submit_button("반납")
+            
+            if submitted_return:
+                found = False
+                
+                for rent in rental:
+                    if rent["id"] == return_id:
+                        found=True
+                        if rent["status"] == "대여중":
+                            for item in stock:
+                                if item["product"] == rent["product"]:
+                                    item["quantity"] += rent["quantity"]
+                                    rent["status"] = "반납완료"
+                                    
+                                    st.success(f"{rent['name']}님의 {rent['product']} {rent['quantity']}개가 반납되었습니다.")
+                                    break
+                        else:
+                            st.error("반납된 대여내역 입니다.")
+                        break
+                
+                if not found:
+                    st.error("대여번호를 찾을수 없습니다.")
+            
+            if rental:
+                st.dataframe(rental, use_container_width=True)
+            else:
+                st.info("대여 내역이 없습니다.")
+            
+    # art1,art2 = st.tabs(["물품 관리","물품 대여"])
+    # with art1:
+    #     ma1,ma2,ma3= st.tabs(["물품 추가","물품 삭제","물품 수정"])
+    #     with ma1:
+    #         st.subheader("물품추가/조회")
+    #         s_name = st.text_input("상품명 (1~40자)")
+                    
+    #         with st.form("add_form", clear_on_submit=True):
+    #             sc1, sc2, sc3= st.columns(3)
+    #             with sc1:
+    #                 s_id = sc1.number_input("id",min_value=1, max_value=1000, value=1)
+    #             with sc2:
+    #                 s_qty = sc2.number_input("수량", min_value=1, max_value=1000, value=1)
+    #             with sc3:
+    #                 s_price = sc3.number_input("단가", min_value=1000, max_value=10_000_000, value=5000, step=500)
+    #             submitted_add = st.form_submit_button("재고 추가")
+
+
+    #         if submitted_add:
+    #             sub_name = s_name.strip()
+    #             if not sub_name or len(sub_name) > 40:
+    #                 st.error("상품명은 공백 제외 1~40글자로 입력하세요.")
+    #             else:
+    #                 posorder.append({"id": int(s_id), "product": sub_name, "quantity": int(s_qty), "price":int(s_price)})
+    #                 st.success(f"{sub_name ,s_id} {s_qty}개 (총{s_qty * s_price:,}원) 주문이 등록되었습니다! 대시보드 탭에서 확인하세요.")
+
+    #     with ma2:
+    #         st.subheader("물품삭제")
+    #         with st.form("del_form", clear_on_submit=True):
+    #             submitted_del = st.form_submit_button("재고 삭제")
+
+    #     with ma3:
+    #         st.subheader("물품수정")
+    #         with st.form("ret_form", clear_on_submit=True):
+    #             submitted_cor = st.form_submit_button("재고 수정")
+
+    # with art2:
+    #     ret1,ret2 = st.tabs(["금액안내","대여/반납"])
+    #     with ret1:
+    #         st.subheader("금액안내")
+    #     with ret2:
+    #         st.subheader("대여/반납")
