@@ -1,0 +1,14 @@
+설치pip
+
+pip install beautifulsoup4
+pip install python-dotenv
+pip install llama-index-core
+pip install pypdf
+pip install openai
+
+python -c "import bs4, dotenv, llama_index.core, pypdf; print('OK')"
+
+L1 Llamaindex RAG 개념
+developers.llamaindex.ai/python/framework/understanding/rag/
+
+L4 Vector

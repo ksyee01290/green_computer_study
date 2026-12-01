@@ -31,3 +31,16 @@ if filtered:
     st.bar_chart(summary["by_product"])
 else:
     st.info("표시할 데이터가 없습니다.")
+
+# import sys
+# from pathlib import Path
+# sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# from common import parse_sales, summarize
+
+# st.set_page_config(page_title="상품 비교", layout="wide")
+# st.title("상품 비교 대시보드")
+# root = Path(__file__).resolve().parents[2]
+# rows = parse_sales((root / "data" / "sales.csv").read_bytes())
+# products = sorted({row["product"] for row in rows})
+# chosen = st.multiselect("비교할 상품", products, default=products)
+# filtered = [row]

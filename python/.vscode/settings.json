@@ -1,15 +1,15 @@
 {
-    "python-envs.defaultEnvManager": "ms-python.python:system",
-    "configurations": 
-    [
-        {
-            "name": "streamlit debug",
-            "type": "python",
-            "request": "launch",
-            "module": "streamlit",
-            "args": ["run", "${file}"],
-            "justMyCode": true,
-        }
-    ]
-
+ "version": "0.2.0",
+ "configurations": 
+ [
+     {
+         "name": "streamlit debug",
+         "type": "python",
+         "request": "launch",
+         "module": "streamlit",
+         "args": ["run", "${file}"],
+         "justMyCode": true,
+     }
+],
+"python-envs.defaultEnvManager": "ms-python.python:venv"
 }
