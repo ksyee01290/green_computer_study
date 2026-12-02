@@ -1,5 +1,11 @@
-설치pip
+venv 활성화
+.\source\Scripts\Activate.ps1
+source는 내가 설정한 이름
 
+venv 비활성화
+deactivate
+
+설치pip
 pip install beautifulsoup4
 pip install python-dotenv
 pip install llama-index-core
@@ -12,3 +18,7 @@ L1 Llamaindex RAG 개념
 developers.llamaindex.ai/python/framework/understanding/rag/
 
 L4 Vector
+
+add_argument -- 사용법
+아래와 같이 선언해야 결과값을 받을수있다.
+python 파일명 --선언이름
