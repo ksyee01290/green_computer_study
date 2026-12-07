@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>GET과 POST 비교</title>
+</head>
+<body>
+    <h1>같은 폼, 다른 method</h1>
+
+    <h2>method="get"</h2>
+    <form action="echo" method="get">
+        <p>제목<input type="text" name="title" value="첫 글"></p>
+        <p>내용 <textarea name="content">안녕하세요</textarea></p>
+        <p><button type="submit">get로 보내기</button></p>
+    </form>
+
+    <h2>method="post1"</h2>
+    <form action="kor" method="post">
+        <p>제목<input type="text" name="name" value="정근원"></p>
+        <p>내용 <textarea name="content">안녕하세요</textarea></p>
+        <p><button type="submit">post로 보내기</button></p>
+    </form>
+
+    <h2>method="post2"</h2>
+    <form action="kor-euckr" method="post">
+        <p>제목<input type="text" name="name" value="곽철용"></p>
+        <p>내용 <textarea name="content">안녕하세요</textarea></p>
+        <p><button type="submit">post로 보내기</button></p>
+    </form>
+</body>
+</html>
