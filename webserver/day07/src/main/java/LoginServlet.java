@@ -20,6 +20,10 @@ public class LoginServlet extends HttpServlet{
         PrintWriter out = response.getWriter();
         out.println("<!DOCTYPE html><html lang=\"ko\"><head><meta charset=\"UTF-8\"><title>로그인</title></head><body>");
         out.println("<h1>로그인</h1>");
-        //out.println("<p class=\"msg\">"+Html.escape(msg)+"</p>");
+        out.println("<p class=\"msg\">"+Html.escape(msg)+"</p>");
+        out.println("<form action=\"login\" method=\"post\">");
+        out.println("<p>아이디 <input name=\"id\" value=\"" + Html.escape(id) + "\"></p>");
+        out.println("<p>비밀번호 <input type=\"password\" name=\"password\"></p>");
+        out.println("<p><button type=\"submit\">로그인</button></p></form></html>");
     }
 }

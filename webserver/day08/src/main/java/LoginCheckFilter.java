@@ -18,7 +18,7 @@ public class LoginCheckFilter implements Filter{
         HttpServletRequest request = (HttpServletRequest) req;
         HttpServletResponse response = (HttpServletResponse) res;
         HttpSession session = request.getSession(false);
-        if(session == null || session.getAttribute("LoginUser") == null){
+        if(session == null || session.getAttribute("loginUser") == null){
             String target = URLEncoder.encode(request.getRequestURI(), StandardCharsets.UTF_8);
             response.sendRedirect(request.getContextPath() +"/login?redirect="+target);
             return;
