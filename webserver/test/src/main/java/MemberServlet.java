@@ -18,5 +18,6 @@ public class MemberServlet extends HttpServlet{
         out.println("<h1>" + title + "</h1>");
         out.println("<p>" + Html.escape(user.getName()) + "님의 " + title + "입니다.</p>");
         out.println("<form action=\"" + request.getContextPath() + "/logout\" method=\"post\"><button>로그아웃</button></form>");
+
     }
 }

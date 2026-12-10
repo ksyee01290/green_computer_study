@@ -1,9 +1,13 @@
-FileListServlet.class
 FileStore.class
 ErrorServlet.class
-UploadedFile.class
 AppListener.class
 BoomServlet.class
-Html.class
 UploadServlet.class
+Memo.class
+FileListServlet.class
+MemoApiServlet.class
+UploadedFile.class
+MemoStore.class
+Html.class
 ImageServlet.class
+Json.class
