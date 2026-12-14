@@ -1,4 +1,5 @@
 com\example\day11\ElDemoServlet.class
 com\example\day11\BoardServlet.class
 com\example\day11\PostRepository.class
+com\example\day11\XssServlet.class
 com\example\day11\Post.class

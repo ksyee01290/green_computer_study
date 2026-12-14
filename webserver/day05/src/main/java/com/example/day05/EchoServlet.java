@@ -31,5 +31,4 @@ public class EchoServlet extends HttpServlet{
         out.println("title      =" + request.getParameter("title"));
         out.println("content    =" + request.getParameter("content"));
     }
-    
 }
