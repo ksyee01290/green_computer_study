@@ -34,12 +34,17 @@ public class EasyJoinServlet extends HttpServlet{
             userEmail = userEmail.trim();
         }
 
-        String errMsg = null;
+        String errMsg = "";
         if(userName.isBlank()){
             errMsg = "이름을 입력하세요";
         } else if(userEmail.isBlank() || !userEmail.contains("@")){        
             errMsg = "이메일 형식이 올바르지 않습니다.";
         }
+
+        request.setAttribute("userName", userName);
+        request.setAttribute("userEmail", userEmail);
+
+        request.getRequestDispatcher("/WEB-INF/views/easyJoinResult.jsp").forward(request, response);
 
         if(errMsg != null){
             request.setAttribute("errMsg", errMsg);
@@ -47,14 +52,7 @@ public class EasyJoinServlet extends HttpServlet{
             request.setAttribute("userEmail", userEmail);
             
             request.getRequestDispatcher("/WEB-INF/views/easyJoinForm.jsp").forward(request, response);
-            
             return;
         }
-
-        request.setAttribute("userName", userName);
-        request.setAttribute("userEmail", userEmail);
-
-        request.getRequestDispatcher("/WEB-INF/views/easyJoinResult.jsp").forward(request, response);
     }
-
 }

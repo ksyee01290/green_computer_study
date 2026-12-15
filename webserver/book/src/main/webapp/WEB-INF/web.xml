@@ -7,7 +7,7 @@
 
   <context-param>
     <param-name>uploadDir</param-name>
-    <param-value>C:/uploads</param-value>
+    <param-value>C:/upload/books</param-value>
   </context-param>
   
 </web-app>

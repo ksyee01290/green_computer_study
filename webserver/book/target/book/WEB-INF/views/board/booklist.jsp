@@ -41,8 +41,8 @@
                     <td><c:out value="${p.author}" /></td>
                     <td><c:out value="${p.publisher}" /></td>
                     <td><fmt:formatNumber value="${p.price}" pattern="#,##0" /></td>
-                    <td><c:out value="${p.origin_filename}" /></td>
-                    <td><c:out value="${p.saved_filename}" /></td>
+                    <td><c:out value="${p.uploadedFile.originalName}" /></td>
+                    <td><c:out value="${p.uploadedFile.storedName}" /></td>
                     <td><fmt:formatDate value="${p.createdDate}" pattern="yyyy-MM-dd" /></td>
                 </tr>
             </c:forEach>
