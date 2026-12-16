@@ -5,11 +5,9 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
-public class Admin implements AdminManageable{
+public class Admin {
     Connection conn = null;
     Scanner sc = new Scanner(System.in,"MS949");
 
@@ -35,37 +33,7 @@ public class Admin implements AdminManageable{
         }
     }
 
-    // 도서 등록
-    @Override
-    public void bookcreate(Book book) {
-         String sql =
-            "INSERT INTO BOOK (BOOK_ID, TITLE, AUTHOR, PRICE, " +
-            "PUBLISHER, DESCRIPTION, ORIGIN_FILENAME, " +
-            "SAVED_FILENAME, NOTICE, CREATED_AT) " +
-            "VALUES (BOOK_SEQ.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE)";
 
-        try (
-            Connection conn = DBUtil.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql)
-        ) {
-
-            pstmt.setString(1, book.getTitle());
-            pstmt.setString(2, book.getAuthor());
-            pstmt.setInt(3, book.getPrice());
-            pstmt.setString(4, book.getPublisher());
-            pstmt.setString(5, book.getDescription());
-            pstmt.setString(6, book.getOrigin_filename());
-            pstmt.setString(7, book.getSaved_filename());
-            pstmt.setInt(8, book.isNotice() ? 1 : 0);
-
-            pstmt.executeUpdate();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    @Override
     public void bookdelete(Book book) {
         try {
             String sql = "DELETE FROM book " + "WHERE bid = ? ";
@@ -83,7 +51,6 @@ public class Admin implements AdminManageable{
         }
     }
 
-    @Override
     public void bookselect(Book book) {
         try{
             String sql = "" +
@@ -130,134 +97,7 @@ public class Admin implements AdminManageable{
             e.printStackTrace();
         }
     }
-// 도서목록 조회 및 검색
-        public static List<Book> findAll(String keyword) {
 
-        List<Book> result = new ArrayList<>();
-
-        String sql = "SELECT * FROM BOOK";
-
-        if (keyword != null && !keyword.isBlank()) {
-            sql += " WHERE TITLE LIKE ?";
-        }
-
-        sql += " ORDER BY BOOK_ID DESC";
-
-        try (
-            Connection conn = DBUtil.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql)
-        ) {
-
-            if (keyword != null && !keyword.isBlank()) {
-                pstmt.setString(1, "%" + keyword + "%");
-            }
-
-            ResultSet rs = pstmt.executeQuery();
-
-            while (rs.next()) {
-
-                Book book = new Book();
-
-                book.setBookid(rs.getInt("BOOK_ID"));
-                book.setTitle(rs.getString("TITLE"));
-                book.setAuthor(rs.getString("AUTHOR"));
-                book.setPublisher(rs.getString("PUBLISHER"));
-                book.setPrice(rs.getInt("PRICE"));
-                book.setDescription(rs.getString("DESCRIPTION"));
-                book.setNotice(rs.getInt("NOTICE") == 1);
-
-                if (rs.getTimestamp("CREATED_AT") != null) {
-                    book.setCreatedAt(
-                        rs.getTimestamp("CREATED_AT").toLocalDateTime()
-                    );
-                }
-
-                String originalName = rs.getString("ORIGIN_FILENAME");
-                String savedName = rs.getString("SAVED_FILENAME");
-
-                if (savedName != null) {
-                    book.setOrigin_filename(originalName);
-                    book.setSaved_filename(savedName);
-
-                    book.setUploadedFile(
-                        new UploadedFile(
-                            savedName,
-                            originalName,
-                            book.getTitle(),
-                            0
-                        )
-                    );
-                }
-
-                result.add(book);
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return result;
-    }
-// 도서 상세검색
-    public static Book findById(int bookid) {
-
-        String sql = "SELECT * FROM BOOK WHERE BOOK_ID = ?";
-
-        try (
-            Connection conn = DBUtil.getConnection();
-            PreparedStatement pstmt = conn.prepareStatement(sql)
-        ) {
-
-            pstmt.setInt(1, bookid);
-
-            ResultSet rs = pstmt.executeQuery();
-
-            if (rs.next()) {
-
-                Book book = new Book();
-
-                book.setBookid(rs.getInt("BOOK_ID"));
-                book.setTitle(rs.getString("TITLE"));
-                book.setAuthor(rs.getString("AUTHOR"));
-                book.setPublisher(rs.getString("PUBLISHER"));
-                book.setPrice(rs.getInt("PRICE"));
-                book.setDescription(rs.getString("DESCRIPTION"));
-                book.setNotice(rs.getInt("NOTICE") == 1);
-
-                if (rs.getTimestamp("CREATED_AT") != null) {
-                    book.setCreatedAt(
-                        rs.getTimestamp("CREATED_AT").toLocalDateTime()
-                    );
-                }
-
-                String originalName = rs.getString("ORIGIN_FILENAME");
-                String savedName = rs.getString("SAVED_FILENAME");
-
-                book.setOrigin_filename(originalName);
-                book.setSaved_filename(savedName);
-
-                if (savedName != null) {
-                    book.setUploadedFile(
-                        new UploadedFile(
-                            savedName,
-                            originalName,
-                            book.getTitle(),
-                            0
-                        )
-                    );
-                }
-
-                return book;
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return null;
-    }
-
-    @Override
     public void dbclose(){
         try{
             if(conn != null){

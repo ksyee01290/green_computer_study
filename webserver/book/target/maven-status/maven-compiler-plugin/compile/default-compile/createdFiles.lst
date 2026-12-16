@@ -1,3 +1,5 @@
+com\example\book\DBTestServlet.class
+com\example\book\DBUtil.class
 com\example\book\BookListServlet.class
 com\example\book\BookRepository.class
 com\example\book\Book.class
@@ -6,6 +8,5 @@ com\example\book\XssServlet.class
 com\example\book\AppListener.class
 com\example\book\BookAddServlet.class
 com\example\book\UploadedFile.class
-com\example\book\AdminManageable.class
 com\example\book\FileStore.class
 com\example\book\BookImageServlet.class
