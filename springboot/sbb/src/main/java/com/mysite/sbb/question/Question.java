@@ -1,9 +1,11 @@
-package com.mysite.sbb;
+package com.mysite.sbb.question;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.annotation.CreatedDate;
+
+import com.mysite.sbb.answer.Answer;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -36,7 +38,8 @@ public class Question {
     private String subject;
 
 //mysql / postareSQL 같은경우는 TEXT를 사용해도 괜찮다 오라클같은경우는 CLOB를 사용하자
-    @Column(columnDefinition = "CLOB")
+    //@Column(columnDefinition = "CLOB")
+    @Column(length = 200)
     private String content;
 
     @CreatedDate

@@ -13,7 +13,7 @@ public class DBTestServlet extends HttpServlet{
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws IOException{
-        response.setContentType("text/html;charset=UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
 
         try (Connection conn = DBUtil.getConnection()){
             response.getWriter().println("Oracle DB 연결 성공!");

@@ -5,6 +5,7 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+// import java.util.List;
 import java.util.Scanner;
 
 public class Admin {
@@ -32,6 +33,47 @@ public class Admin {
             e.printStackTrace();
         }
     }
+
+    public void bookcreate(Book book){
+        String sql = "INSERT INTO BOOK(book_id, title, author, price, " +
+        "publisher, description, origin_filename, saved_filename, notice, created_at " +
+        "VALUES(BOOK_SEQ.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE)";
+
+        try(
+            Connection conn = DBUtil.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)
+        ){
+            pstmt.setString(1, book.getTitle());
+            pstmt.setString(2, book.getAuthor());
+            pstmt.setInt(3, book.getPrice());
+            pstmt.setString(4, book.getPublisher());
+            pstmt.setString(5, book.getDescription());
+            pstmt.setString(6, book.getOrigin_filename());
+            pstmt.setString(7, book.getSaved_filename());
+            pstmt.setInt(8, book.isNotice() ? 1 : 0);
+
+            pstmt.executeUpdate();
+            pstmt.close();
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+    }
+
+    public static Book findById(int bookid){
+        String sql = "SELECT * FROM BOOK WHERE book_id = ?";
+
+        try(
+            Connection conn = DBUtil.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement(sql)
+        ){
+        
+        
+        } catch(SQLException e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+
 
 
     public void bookdelete(Book book) {
