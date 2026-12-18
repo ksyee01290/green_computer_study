@@ -31,6 +31,7 @@
             if (conn != null) {
             try {
                 conn.close();
+                out.println("종료되었습니다.<br>");
             } catch (SQLException e) {
                 e.printStackTrace();
             }

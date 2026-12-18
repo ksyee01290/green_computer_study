@@ -70,11 +70,11 @@ class SbbApplicationTests {
 		// Question q = qList.get(0);
 		// assertEquals("sbb가 무엇인가요?", q.getSubject());
 		
-		// Optional<Question> oq = this.questionRepository.findById(3);
-		// assertTrue(oq.isPresent());
-		// Question q= oq.get();
-		// q.setContent("콘텐츠 변경");
-		// this.questionRepository.save(q);
+		Optional<Question> oq = this.questionRepository.findById(3);
+		assertTrue(oq.isPresent());
+		Question q = oq.get();
+		q.setContent("콘텐츠 변경");
+		this.questionRepository.save(q);
 
 		// assertEquals(4, this.questionRepository.count());
 		// Optional<Question> oq = this.questionRepository.findById(4);
@@ -98,9 +98,9 @@ class SbbApplicationTests {
 		Answer a = oa.get();
 		assertEquals(3, a.getQuestion().getId());
 
-		Optional<Question> oq = this.questionRepository.findById(3);
-		assertTrue(oq.isPresent());
-		Question q = oq.get();
+		// Optional<Question> oq = this.questionRepository.findById(3);
+		// assertTrue(oq.isPresent());
+		// Question q = oq.get();
 		
 		List<Answer> answerList = q.getAnswerList();
 

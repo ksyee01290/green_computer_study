@@ -1,5 +1,5 @@
-dbconn.jsp
-<%@ page import="java.sql."%>
+<%@ page contentType="text/html; charset=utf-8"%>
+<%@ page import="java.sql.*"%>
 <%
 Connection conn = null;
 // 1. 오라클 연결 URL 설정 (포트 1521, 서비스명 또는 SID 입력)
