@@ -59,7 +59,6 @@ public class BookRepository {
         if (date != null) {
             book.setCreatedAt(date.toLocalDateTime());
         }
-
         String original = rs.getString("ORIGIN_FILENAME");
         String saved = rs.getString("SAVED_FILENAME");
 
@@ -77,36 +76,27 @@ public class BookRepository {
 
     // 전체 조회 및 검색
     public static List<Book> findAll(String keyword) {
-
         List<Book> books = new ArrayList<>();
-
         String sql = "SELECT * FROM BOOK";
 
         if (keyword != null && !keyword.isBlank()) {
             sql += " WHERE TITLE LIKE ?";
         }
-
         sql += " ORDER BY BOOK_ID DESC";
-
         try (
             Connection conn = DBUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)
         ) {
-
             if (keyword != null && !keyword.isBlank()) {
                 pstmt.setString(1, "%" + keyword + "%");
             }
-
             ResultSet rs = pstmt.executeQuery();
-
             while (rs.next()) {
                 books.add(makeBook(rs));
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return books;
     }
 
@@ -114,24 +104,19 @@ public class BookRepository {
     public static Book findById(int bookid) {
 
         String sql = "SELECT * FROM BOOK WHERE BOOK_ID = ?";
-
         try (
             Connection conn = DBUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)
         ) {
-
             pstmt.setInt(1, bookid);
-
             ResultSet rs = pstmt.executeQuery();
 
             if (rs.next()) {
                 return makeBook(rs);
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
         return null;
     }
 
@@ -143,12 +128,10 @@ public class BookRepository {
             "PUBLISHER, DESCRIPTION, ORIGIN_FILENAME, " +
             "SAVED_FILENAME, NOTICE, CREATED_AT) " +
             "VALUES (BOOK_SEQ.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE)";
-
         try (
             Connection conn = DBUtil.getConnection();
             PreparedStatement pstmt = conn.prepareStatement(sql)
         ) {
-
             pstmt.setString(1, book.getTitle());
             pstmt.setString(2, book.getAuthor());
             pstmt.setInt(3, book.getPrice());
@@ -160,7 +143,6 @@ public class BookRepository {
             pstmt.setInt(8, book.isNotice() ? 1 : 0);
 
             pstmt.executeUpdate();
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
