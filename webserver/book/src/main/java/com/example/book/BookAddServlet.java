@@ -26,24 +26,21 @@ public class BookAddServlet extends HttpServlet{
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws IOException, ServletException{
         request.setCharacterEncoding("UTF-8");
 
-        Part coverimage = request.getPart("coverImage");
-        Part title1 = request.getPart("title");
         String title = request.getParameter("title");
         String author = request.getParameter("author");
         String publisher = request.getParameter("publisher");
         String prices = request.getParameter("price");
         String description = request.getParameter("description");
 
-        System.out.println(coverimage);
-        System.out.println(title1);
-
         if(title == null || title.trim().isEmpty()){
             request.setAttribute("error", "도서명을 입력해주세요");
             request.getRequestDispatcher("/WEB-INF/views/board/bookForm.jsp").forward(request, response);
+            return;
         }
         if(author == null || author.trim().isEmpty()){
             request.setAttribute("error", "저자를 입력해주세요");
             request.getRequestDispatcher("/WEB-INF/views/board/bookForm.jsp").forward(request, response);
+            return;
         }
         int price ;
         try {
@@ -98,7 +95,6 @@ public class BookAddServlet extends HttpServlet{
 
         Book book = new Book();
 
-        book.setBookid(BookRepository.nextBookId++);
         book.setTitle(title.trim());
         book.setAuthor(author.trim());
         book.setPrice(price);
@@ -106,7 +102,7 @@ public class BookAddServlet extends HttpServlet{
         book.setDescription(description);
 
         book.setUploadedFile(uploadedFile);
-        BookRepository.books.add(book);
+        BookRepository.add(book);
 
         // request.getSession().setAttribute("book", book);
         response.sendRedirect(request.getContextPath() + "/board/booklist");
