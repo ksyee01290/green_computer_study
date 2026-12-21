@@ -20,4 +20,7 @@ public class ReviewService {
         review.setProduct(product);
         this.reviewRepository.save(review);
     }
+    public void delete(Integer id){
+        this.reviewRepository.deleteById(id);
+    }
 }

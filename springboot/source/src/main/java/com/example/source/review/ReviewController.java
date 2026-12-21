@@ -29,7 +29,12 @@ public class ReviewController {
 
     @GetMapping("/content/{id}")
     public String edit(Model model){
-        
         return "redirect:/product/detail";
+    }
+
+    @PostMapping(value = "/delete/{id}")
+    public String deletReview(@PathVariable("id") Integer id, @RequestParam("productid") Integer productid){
+        this.reviewService.delete(id);
+        return  String.format("redirect:/product/detail/%s", productid);
     }
 }

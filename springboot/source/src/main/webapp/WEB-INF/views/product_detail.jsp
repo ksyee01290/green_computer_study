@@ -19,7 +19,12 @@
         <div>
             <ul>
                 <c:forEach var="review" items="${product.reviewList}">
-                    <li><c:out value="${review.content}" /><input type="submit" value="수정"><input type="submit" value="삭제"></li>
+                    <li><c:out value="${review.content}" />
+                        <form action="${pageContext.request.contextPath}/review/delete/${review.id}" method="post">
+                            <input type="hidden" name="productid" value="${product.id}">
+                            <input type="submit" value="삭제">
+                        </form>
+                    </li>
                 </c:forEach>
             </ul>
         </div>

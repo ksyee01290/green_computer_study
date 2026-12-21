@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
+// import org.springframework.data.domain.Sort;
+// import org.springframework.data.domain.Sort.Direction;
 import org.springframework.stereotype.Service;
 
 import com.example.source.DataNotFoundException;
@@ -16,7 +18,9 @@ public class ProductService {
     private final ProductRepository productRepository;
 
     public List<Product> getList(){
-        return this.productRepository.findAll();
+        //아래와 같이 정렬도 가능
+        //this.productRepository.findAll(Sort.by(Sort.Direction.DESC,"id"));
+        return this.productRepository.findAllByOrderByIdDesc();
     }
 
     public Product getProduct(Integer id){
@@ -35,6 +39,21 @@ public class ProductService {
         product.setName(name);
         product.setPrice(price);
         
+        this.productRepository.save(product);
+    }
+
+    public void delete(Integer id){
+        this.productRepository.deleteById(id);
+    }
+
+    public void update(String name, Integer price, String description){
+        
+        Product product = new Product();
+        product.setCreateDate(LocalDateTime.now());
+        product.setDescription(description);
+        product.setName(name);
+        product.setPrice(price);
+
         this.productRepository.save(product);
     }
 }

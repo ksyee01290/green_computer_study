@@ -28,6 +28,7 @@
                 </c:forEach>
             </tbody>
         </table>
+        <a href="${pageContext.request.contextPath}/question/create" class="btn btn-primary">질문 등록</a>
     </div>
 </body>
 </html>

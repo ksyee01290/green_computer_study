@@ -3,6 +3,7 @@ package com.mysite.sbb;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -87,16 +88,16 @@ class SbbApplicationTests {
 		// assertTrue(oq.isPresent());
 		// Question q = oq.get();
 
-		// Answer a = new Answer();
-		// a.setContent("네 자동으로 생성됩니다.");
-		// a.setQuestion(q);
-		// a.setCreateDate(LocalDateTime.now());
-		// this.answerRepository.save(a);
+		Answer a = new Answer();
+		a.setContent("네 자동으로 생성됩니다.");
+		a.setQuestion(q);
+		a.setCreateDate(LocalDateTime.now());
+		this.answerRepository.save(a);
 		
-		Optional<Answer> oa = this.answerRepository.findById(1);
-		assertTrue(oa.isPresent());
-		Answer a = oa.get();
-		assertEquals(3, a.getQuestion().getId());
+		// Optional<Answer> oa = this.answerRepository.findById(1);
+		// assertTrue(oa.isPresent());
+		// Answer a = oa.get();
+		// assertEquals(3, a.getQuestion().getId());
 
 		// Optional<Question> oq = this.questionRepository.findById(3);
 		// assertTrue(oq.isPresent());

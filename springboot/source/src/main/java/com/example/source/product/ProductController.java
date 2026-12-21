@@ -33,7 +33,7 @@ public class ProductController {
     }
     
     @GetMapping("/create")
-    public String create(Model model){
+    public String create(){
         return "product_form";
     }
 
@@ -43,7 +43,25 @@ public class ProductController {
         return "redirect:/product/list";
     }
 
-    
+    @PostMapping(value = "/delete/{id}")
+    public String deletProduct(@PathVariable("id") Integer id){
+        this.productService.delete(id);
+        return "redirect:/product/list";
+    }
+
+    @GetMapping("/update/{id}")
+    public String update(@PathVariable("id") Integer id, Model model){
+        Product product = this.productService.getProduct(id);
+        model.addAttribute("product", product);
+        return "product_update";
+    }
+
+    @PostMapping(value = "/update")
+    public String updateProduct(@RequestParam(value="name") String name, @RequestParam(value="price") Integer price, @RequestParam(value="description") String description){
+        this.productService.update(name, price, description);
+        return "redirect:/product/list";
+    }
+
 
 
 }

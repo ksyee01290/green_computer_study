@@ -19,6 +19,7 @@
                 <th>제품가격</th>
                 <th>제품설명</th>
                 <th>유통기한</th>
+                <th>제품삭제</th>
             </thead>
             <tbody>
                 <c:forEach var="product" items="${productList}">
@@ -28,6 +29,15 @@
                         <td>${product.price}</td>
                         <td>${product.description}</td>
                         <td>${product.createDate}</td>
+                        <td>
+                            <form action="${pageContext.request.contextPath}/product/update/${product.id}" method="get">
+                                <input type="submit" value="제품 수정">
+                            </form>
+                            <form action="${pageContext.request.contextPath}/product/delete/${product.id}" method="post">
+                                <input type="submit" value="제품 삭제">
+                            </form>
+                            
+                        </td>
                     </tr>
                 </c:forEach>
             </tbody>

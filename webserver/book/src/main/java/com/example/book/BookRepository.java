@@ -124,8 +124,8 @@ public class BookRepository {
     public static void add(Book book) {
 
         String sql =
-            "INSERT INTO BOOK (BOOK_ID, TITLE, AUTHOR, PRICE, " +
-            "PUBLISHER, DESCRIPTION, ORIGIN_FILENAME, " +
+            "INSERT INTO BOOK (BOOK_ID, TITLE, AUTHOR, PUBLISHER, " +
+            "PRICE, DESCRIPTION, ORIGIN_FILENAME, " +
             "SAVED_FILENAME, NOTICE, CREATED_AT) " +
             "VALUES (BOOK_SEQ.NEXTVAL, ?, ?, ?, ?, ?, ?, ?, ?, SYSDATE)";
         try (
@@ -134,8 +134,8 @@ public class BookRepository {
         ) {
             pstmt.setString(1, book.getTitle());
             pstmt.setString(2, book.getAuthor());
-            pstmt.setInt(3, book.getPrice());
-            pstmt.setString(4, book.getPublisher());
+            pstmt.setString(3, book.getPublisher());
+            pstmt.setInt(4, book.getPrice());
             pstmt.setString(5, book.getDescription());
             UploadedFile file = book.getUploadedFile();
             pstmt.setString(6, file.getOriginalName());
