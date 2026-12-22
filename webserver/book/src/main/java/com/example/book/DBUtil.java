@@ -5,11 +5,20 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBUtil {
-    static String url ="jdbc:oracle:thin:@localhost:1521:xe";
-    static String user = "system";
-    static String password = "1234";
+
+    private static final String URL = "jdbc:oracle:thin:@localhost:1521:xe";
+    private static final String USER = "system";
+    private static final String PASSWORD = "1234";
 
     public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(url, user, password);
+
+        try {
+            Class.forName("oracle.jdbc.OracleDriver");
+
+            return DriverManager.getConnection(URL, USER, PASSWORD);
+
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("Oracle JDBC 드라이버 로드 실패", e);
+        }
     }
 }
