@@ -1,6 +1,8 @@
 package com.example.source.review;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -10,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.example.source.product.Product;
 import com.example.source.product.ProductService;
 
-import ch.qos.logback.core.model.Model;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RequestMapping("/review")
@@ -21,9 +23,13 @@ public class ReviewController {
     private final ReviewService reviewService;
 
     @PostMapping("/create/{id}")
-    public String createReview(Model model, @PathVariable("id") Integer id, @RequestParam(value="content") String content){
+    public String createReview(Model model, @PathVariable("id") Integer id, @Valid ReviewForm reviewForm, BindingResult bindingResult){
         Product product = this.productService.getProduct(id);
-        this.reviewService.create(product, content);
+        if(bindingResult.hasErrors()){
+            model.addAttribute("product", product);
+            return "product_detail";
+        }
+        this.reviewService.create(product, reviewForm.getContent());
         return String.format("redirect:/product/detail/%s", id);
     }
 

@@ -1,21 +1,29 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>근포폴</title>
-    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/style.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</head>
-<body>
-    <form action="${pageContext.request.contextPath}/product/update" method="post">
-        <p>제품이름: <input type="text" name="name" ></p>
-        <p>제품가격: <input type="number" name="price" ></p>
-        <p>제품설명: <input type="text" name="description" ></p>
-        <input type="submit" value="제품수정">
-    </form>
-</body>
-</html>
+<%@ include file="/WEB-INF/common/form_errors.jsp" %>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<jsp:include page="/WEB-INF/views/layout/header.jsp" />
+
+<div class="container">
+    <h5 class="my-3 border-bottom pb-2">제품 등록</h5>
+    <form:form modelAttribute="productForm" method="post">
+        <jsp:include page="/WEB-INF/common/form_errors.jsp">
+            <jsp:param name="formName" value="productForm" />
+        </jsp:include>
+
+        <div class="mb-3">
+            <label for="name" class="form-label">제품이름</label>
+            <form:input path="name" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label for="price" class="form-label">제품가격</label>
+            <form:input path="price" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">제품설명</label>
+            <form:input path="description" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary my-2">제품 수정</button>
+    </form:form>
+</div>
+
+<jsp:include page="/WEB-INF/views/layout/footer.jsp" />

@@ -1,9 +1,14 @@
 package com.example.source.product;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 // import org.springframework.data.domain.Sort;
 // import org.springframework.data.domain.Sort.Direction;
 import org.springframework.stereotype.Service;
@@ -17,10 +22,11 @@ import lombok.RequiredArgsConstructor;
 public class ProductService {
     private final ProductRepository productRepository;
 
-    public List<Product> getList(){
-        //아래와 같이 정렬도 가능
-        //this.productRepository.findAll(Sort.by(Sort.Direction.DESC,"id"));
-        return this.productRepository.findAllByOrderByIdDesc();
+    public Page<Product> getList(Integer page){
+        List<Sort.Order> sorts = new ArrayList<>();
+        sorts.add(Sort.Order.desc("createDate"));
+        Pageable pageable = PageRequest.of(page, 10, Sort.by(sorts));
+        return this.productRepository.findAll(pageable);
     }
 
     public Product getProduct(Integer id){
