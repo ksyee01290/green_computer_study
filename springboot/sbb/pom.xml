@@ -34,10 +34,19 @@
 	</properties>
 	<dependencies>
 
+<!-- 로그인 상태 확인 (sec:authorize)-->
+<!-- Source: https://mvnrepository.com/artifact/org.springframework.security/spring-security-taglibs -->
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-taglibs</artifactId>
+		</dependency>
 
 <!-- 로그인 보완관련 시큐리틔-->
 <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-security -->
-
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
 
 <!-- 폼활용에 쓰이는 입력값 검증 -->
 <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-starter-validation -->

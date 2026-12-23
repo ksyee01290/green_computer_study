@@ -56,15 +56,18 @@ public class ProductController {
     }
 
     @GetMapping("/update/{id}")
-    public String update(@PathVariable("id") Integer id, Model model){
+    public String update(Model model, @PathVariable("id") Integer id, ProductForm productForm){
         Product product = this.productService.getProduct(id);
         model.addAttribute("product", product);
         return "product_update";
     }
 
-    @PostMapping(value = "/update")
-    public String updateProduct(@RequestParam(value="name") String name, @RequestParam(value="price") Integer price, @RequestParam(value="description") String description){
-        this.productService.update(name, price, description);
+    @PostMapping(value = "/update/{id}")
+    public String updateProduct(@Valid ProductForm productForm, BindingResult bindingResult){
+        if(bindingResult.hasErrors()){
+            return "product_update";
+        }
+        this.productService.update(productForm.getName(), productForm.getPrice(), productForm.getDescription());
         return "redirect:/product/list";
     }
 
