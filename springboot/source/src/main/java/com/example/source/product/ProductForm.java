@@ -19,6 +19,4 @@ public class ProductForm {
     @NotEmpty(message = "설명은 필수 항목입니다.")
     @Size(max=200)
     private String description;
-
-
 }

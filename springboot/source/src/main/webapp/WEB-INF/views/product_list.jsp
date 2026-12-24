@@ -4,40 +4,38 @@
 <jsp:include page="/WEB-INF/views/layout/header.jsp" />
 
 <div class="container my-3">
-    <table class="table table-bordered table-striped">
-        <thead>
-            <th>제품순번</th>
-            <th>제품ID</th>
-            <th>제품이름</th>
-            <th>제품가격</th>
-            <th>제품설명</th>
-            <th>유통기한</th>
-            <th>제품삭제</th>
+    <table class="table table-bordered table-hover table-sm">
+        <thead class="table-primary">
+            <tr class="text-center fs-6">
+                <th style="width:5%">순번</th>
+                <th style="width:5%">ID</th>
+                <th style="width:20%">이름</th>
+                <th style="width:10%">가격</th>
+                <th>설명</th>
+                <th>출처</th>
+                <th>출품기한</th>
+            </tr>
         </thead>
         <tbody>
             <c:forEach var="product" items="${paging.content}" varStatus="loop">
-                <tr>
-                    <td>${paging.totalElements - (paging.number * paging.size) - loop.index}</td>
-                    <td>${product.id}</td>
-                    <td>
-                        <a href="${pg}/product/detail/${product.id}"><c:out value="${product.name}" /></a>
-                        <c:if test="${fn:length(product.reviewList) >0}">
-                            <span class="text-danger small ms-2">${fn:length(product.reviewList)}</span>
-                        </c:if>
-                    </td>
-                    <td>${product.price}</td>
-                    <td>${product.description}</td>
-                    <td>${product.createDate}</td>
-                    <td>
-                        <form action="${pg}/product/update/${product.id}" method="get">
-                            <input type="submit" value="제품 수정">
-                        </form>
-                        <form action="${pg}/product/delete/${product.id}" method="post">
-                            <input type="submit" value="제품 삭제">
-                        </form>
-                        
-                    </td>
-                </tr>
+                    <tr>
+                        <td>${paging.totalElements - (paging.number * paging.size) - loop.index}</td>
+                        <td>${product.id}</td>
+                        <td>
+                            <a href="${pg}/product/detail/${product.id}"><c:out value="${product.name}" /></a>
+                            <c:if test="${fn:length(product.reviewList) >0}">
+                                <span class="text-danger small ms-2">${fn:length(product.reviewList)}</span>
+                            </c:if>
+                        </td>
+                        <td>${product.price}</td>
+                        <td>${product.description}</td>
+                        <td>
+                            <c:if test="${product.author != null}">
+                                <c:out value="${product.author.username}" />
+                            </c:if>
+                        </td>
+                        <td>${product.createDate}</td>
+                    </tr>
             </c:forEach>
         </tbody>
     </table>
@@ -49,7 +47,7 @@
         <c:forEach var="page" begin="0" end="${paging.totalPages -1}">
             <c:if test="${page >= paging.number -5 and page <= paging.number +5}">
                 <li class="page-item ${page == paging.number ? 'active' : ''}">
-                    <a class="page-link" href="?page=${page}">${page}</a>
+                    <a class="page-link" href="?page=${page}">${page + 1}</a>
                 </li>
             </c:if>
         </c:forEach>

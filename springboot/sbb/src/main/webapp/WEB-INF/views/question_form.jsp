@@ -5,7 +5,6 @@
 
 <div class="container">
     <h5 class="my-3 border-bottom pb-2">질문 등록</h5>
-
     <form:form modelAttribute="questionForm" method="post">
         <jsp:include page="/WEB-INF/common/form_errors.jsp">
             <jsp:param name="formName" value="questionForm" />

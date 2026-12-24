@@ -14,6 +14,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import com.example.source.DataNotFoundException;
+import com.example.source.user.SiteUser;
 
 import lombok.RequiredArgsConstructor;
 
@@ -38,28 +39,27 @@ public class ProductService {
         }
     }
 
-    public void create(String name, Integer price, String description){
-        Product product = new Product();
-        product.setCreateDate(LocalDateTime.now());
-        product.setDescription(description);
+    public void create(String name, Integer price, String description, SiteUser user){
+        Product p = new Product();
+        p.setCreateDate(LocalDateTime.now());
+        p.setDescription(description);
+        p.setName(name);
+        p.setPrice(price);
+        p.setAuthor(user);
+        this.productRepository.save(p);
+    }
+
+    public void modify(Product product, String name, Integer price, String description){
         product.setName(name);
         product.setPrice(price);
-        
+        product.setDescription(description);
+        product.setModifyDate(LocalDateTime.now());
         this.productRepository.save(product);
     }
 
-    public void delete(Integer id){
-        this.productRepository.deleteById(id);
+    public void delete(Product product){
+        this.productRepository.delete(product);
     }
 
-    public void update(String name, Integer price, String description){
-        
-        Product product = new Product();
-        product.setCreateDate(LocalDateTime.now());
-        product.setDescription(description);
-        product.setName(name);
-        product.setPrice(price);
 
-        this.productRepository.save(product);
-    }
 }

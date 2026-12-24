@@ -18,7 +18,13 @@
                     </sec:authorize>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="${ctx}/user/signup">회원가입</a>
+                    <sec:authorize access="isAnonymous()">
+                        <a class="nav-link" href="${ctx}/user/signup">회원가입</a>
+                    </sec:authorize>
+                    <sec:authorize access="isAuthenticated()">
+                        <a class="nav-link" href="${ctx}/question/list">계시판</a>
+                    </sec:authorize>
+                    
                 </li>
             </ul>
         </div>

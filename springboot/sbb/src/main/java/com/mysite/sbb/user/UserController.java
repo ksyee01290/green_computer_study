@@ -52,8 +52,4 @@ public class UserController {
         return "login_form";
     }
 
-    // @PostMapping("/login")
-    // public String login(){
-    //     return "login_form";
-    // }
 }

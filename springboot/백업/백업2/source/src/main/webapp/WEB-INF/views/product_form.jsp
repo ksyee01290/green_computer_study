@@ -22,7 +22,7 @@
             <label for="description" class="form-label">제품설명</label>
             <form:input path="description" class="form-control" />
         </div>
-        <button type="submit" class="btn btn-primary my-2">제품 수정</button>
+        <button type="submit" class="btn btn-primary my-2">제품 등록</button>
     </form:form>
 </div>
 
