@@ -34,6 +34,13 @@
 	</properties>
 	<dependencies>
 
+<!-- 마크다운-->
+		<dependency>
+			<groupId>org.commonmark</groupId>
+			<artifactId>commonmark</artifactId>
+			<version>0.24.0</version>
+		</dependency>
+		
 <!-- 로그인 상태 확인 (sec:authorize)-->
 <!-- Source: https://mvnrepository.com/artifact/org.springframework.security/spring-security-taglibs -->
 		<dependency>

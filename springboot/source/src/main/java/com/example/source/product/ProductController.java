@@ -30,15 +30,17 @@ public class ProductController {
     private final UserService userService;
 
     @GetMapping("/list")
-    public String list(Model model, @RequestParam(value = "page", defaultValue = "0") int page){
-        Page<Product> paging = this.productService.getList(page);
+    public String list(Model model, @RequestParam(value = "page", defaultValue = "0") int page, @RequestParam(value = "kw", defaultValue = "") String kw){
+        Page<Product> paging = this.productService.getList(page, kw);
         model.addAttribute("paging", paging);
+        model.addAttribute("kw", kw);
         return "product_list";
     }
     @GetMapping("/listpage")
-    public String userlist(Model model, @RequestParam(value = "page", defaultValue = "0") int page){
-        Page<Product> paging = this.productService.getList(page);
+    public String userlist(Model model, @RequestParam(value = "page", defaultValue = "0") int page, @RequestParam(value = "kw", defaultValue = "") String kw){
+        Page<Product> paging = this.productService.getList(page, kw);
         model.addAttribute("paging", paging);
+        model.addAttribute("kw", kw);
         return "user_form";
     }
 
@@ -51,7 +53,7 @@ public class ProductController {
     
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/create")
-    public String create(ProductForm productForm){
+    public String createProduct(ProductForm productForm){
         return "product_form";
     }
 
@@ -116,6 +118,15 @@ public class ProductController {
         }
         this.productService.delete(product);
         return "redirect:/";
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/vote/{id}")
+    public String productVote(Principal principal, @PathVariable("id") Integer id){
+        Product product = this.productService.getProduct(id);
+        SiteUser siteUser = this.userService.getUser(principal.getName());
+        this.productService.vote(product, siteUser);
+        return String.format("redirect:/product/detail/%s", id);
     }
 
 }
