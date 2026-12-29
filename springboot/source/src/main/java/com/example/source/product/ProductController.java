@@ -30,14 +30,15 @@ public class ProductController {
     private final UserService userService;
 
     @GetMapping("/list")
-    public String list(Model model, @RequestParam(value = "page", defaultValue = "0") int page, @RequestParam(value = "kw", defaultValue = "") String kw){
+    public String list(Model model, @RequestParam(value = "page", defaultValue = "0") Integer page, @RequestParam(value = "kw", defaultValue = "") String kw){
         Page<Product> paging = this.productService.getList(page, kw);
         model.addAttribute("paging", paging);
         model.addAttribute("kw", kw);
         return "product_list";
     }
+    
     @GetMapping("/listpage")
-    public String userlist(Model model, @RequestParam(value = "page", defaultValue = "0") int page, @RequestParam(value = "kw", defaultValue = "") String kw){
+    public String userlist(Model model, @RequestParam(value = "page", defaultValue = "0") Integer page, @RequestParam(value = "kw", defaultValue = "") String kw){
         Page<Product> paging = this.productService.getList(page, kw);
         model.addAttribute("paging", paging);
         model.addAttribute("kw", kw);

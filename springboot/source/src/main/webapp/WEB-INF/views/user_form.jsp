@@ -57,12 +57,12 @@
             </c:forEach>
         </tbody>
     </table>
-    <c:if test="${!paging.isEmpty() and paging.totalPages > 0}">
+    <c:if test="${!paging.isEmpty()}">
         <ul class="pagination justify-content-center">
             <li class="page-item ${!paging.hasPrevious() ? 'disabled' : ''}">
                 <a class="page-link" href="javascript:void(0)" data-page="${paging.number - 1}"><span>이전</span></a>
             </li>
-            <c:forEach var="page" begin="0" end="${paging.totalPages -1}">
+            <c:forEach var="page" begin="0" end="${paging.totalPages - 1}">
                 <c:if test="${page >= paging.number -5 and page <= paging.number +5}">
                     <li class="page-item ${page == paging.number ? 'active' : ''}">
                         <a class="page-link" href="javascript:void(0)" data-page="${page}">${page + 1}</a>
@@ -74,6 +74,10 @@
             </li>
         </ul>
     </c:if>
+    <form action="${pg}/product/listpage" method="get" id="searchForm">
+        <input type="hidden" id="kw" name="kw" value="<c:out value='${kw}'/>">
+        <input type="hidden" id="page" name="page" value="${paging.number}">
+    </form>
 </div>
 <script type='text/javascript'>
     const page_elements = document.getElementsByClassName("page-link");

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration 	PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+  <typeAliases>
+    <typeAlias type="com.example.myshop.goods.vo.GoodsVO" alias="goodsVO" />
+    <typeAlias type="com.example.myshop.goods.vo.ImageFileVO" alias="imageFileVO" />
+    <typeAlias type="com.example.myshop.member.vo.MemberVO" alias="memberVO" />
+    <typeAlias type="com.example.myshop.cart.vo.CartVO" alias="cartVO" />
+    <typeAlias type="com.example.myshop.order.vo.OrderVO" alias="orderVO" />
+    <typeAlias type="com.example.myshop.mypage.vo.MyPageVO" alias="mypageVO" />
+   
+    
+  </typeAliases>
+</configuration>
+
+
+
