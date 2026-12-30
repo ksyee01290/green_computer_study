@@ -1,9 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <c:set var="contextPath"  value="${pageContext.request.contextPath}"  />
-<%
-  request.setCharacterEncoding("utf-8");
-%>
+<% request.setCharacterEncoding("utf-8"); %>
 
 <head>
 <meta charset="utf-8">
@@ -36,18 +34,18 @@
 		});
 	});
 </script>
-	<title><tiles:insertAttribute name="title" /></title>
+	<title><jpa:insertAttribute name="title" /></title>
 	
 </head>
 <body>
 	<div id="outer_wrap">
 		<div id="wrap">
 			<header>
-				   <tiles:insertAttribute name="header" />
+				<jsp:include page="/WEB-INF/views/common/header.jsp" />
 			</header>
 			<div class="clear"></div>
 			<aside>
-				 <tiles:insertAttribute name="side" />
+				<jsp:include page="/WEB-INF/views/common/side.jsp" />
 			</aside>
 			<article>
 			 	<tiles:insertAttribute name="body" />

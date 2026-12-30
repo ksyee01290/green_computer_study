@@ -20,13 +20,13 @@ public class GoodsDAOImpl  implements GoodsDAO{
 
 	@Override
 	public List<GoodsVO> selectGoodsList(String goodsStatus ) throws DataAccessException {
-		List<GoodsVO> goodsList=(ArrayList)sqlSession.selectList("mapper.goods.selectGoodsList",goodsStatus);
+		List<GoodsVO> goodsList = sqlSession.selectList("mapper.goods.selectGoodsList",goodsStatus);
 	   return goodsList;	
      
 	}
 	@Override
 	public List<String> selectKeywordSearch(String keyword) throws DataAccessException {
-	   List<String> list=(ArrayList)sqlSession.selectList("mapper.goods.selectKeywordSearch",keyword);
+	   List<String> list = sqlSession.selectList("mapper.goods.selectKeywordSearch",keyword);
 	   return list;
 	}
 	
@@ -44,7 +44,7 @@ public class GoodsDAOImpl  implements GoodsDAO{
 	
 	@Override
 	public List<ImageFileVO> selectGoodsDetailImage(String goods_id) throws DataAccessException{
-		List<ImageFileVO> imageList=(ArrayList)sqlSession.selectList("mapper.goods.selectGoodsDetailImage",goods_id);
+		List<ImageFileVO> imageList = sqlSession.selectList("mapper.goods.selectGoodsDetailImage",goods_id);
 		return imageList;
 	}
 	

@@ -75,8 +75,8 @@ public class ReviewController {
         return String.format("redirect:/product/detail/%s#review_%s", review.getProduct().getId(), review.getId());
     }
 
-
-    @PostMapping(value = "/delete/{id}")
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/delete/{id}")
     public String deletReview(Principal principal, @PathVariable("id") Integer id){
         Review review = this.reviewService.getReview(id);
         if(principal.getName().equals("admin")){
