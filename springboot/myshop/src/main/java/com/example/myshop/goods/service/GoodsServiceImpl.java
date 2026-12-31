@@ -12,14 +12,13 @@ import com.example.myshop.goods.dao.GoodsDAO;
 import com.example.myshop.goods.vo.GoodsVO;
 import com.example.myshop.goods.vo.ImageFileVO;
 
+import lombok.RequiredArgsConstructor;
+
 @Service("goodsService")
+@RequiredArgsConstructor
 @Transactional(propagation=Propagation.REQUIRED)
 public class GoodsServiceImpl implements GoodsService{
 	private final GoodsDAO goodsDAO;
-
-	GoodsServiceImpl(GoodsDAO goodsDAO) {
-		this.goodsDAO = goodsDAO;
-	}
 	
 	public Map<String,List<GoodsVO>> listGoods() throws Exception {
 		Map<String,List<GoodsVO>> goodsMap=new HashMap<String,List<GoodsVO>>();

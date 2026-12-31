@@ -1,6 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=utf-8"
-	pageEncoding="euc-kr"
-	isELIgnored="false" %>
+<%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="euc-kr" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <c:set var="contextPath"  value="${pageContext.request.contextPath}"  />
@@ -69,7 +67,7 @@ function fn_modify_goods(goods_id, attribute){
 
 	$.ajax({
 		type : "post",
-		async : false, //falseÀÎ °æ¿ì µ¿±â½ÄÀ¸·Î Ã³¸®ÇÑ´Ù.
+		async : false, //falseï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½Ñ´ï¿½.
 		url : "${contextPath}/admin/goods/modifyGoodsInfo.do",
 		data : {
 			goods_id:goods_id,
@@ -78,17 +76,17 @@ function fn_modify_goods(goods_id, attribute){
 		},
 		success : function(data, textStatus) {
 			if(data.trim()=='mod_success'){
-				alert("»óÇ° Á¤º¸¸¦ ¼öÁ¤Çß½À´Ï´Ù.");
+				alert("ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½.");
 			}else if(data.trim()=='failed'){
-				alert("´Ù½Ã ½ÃµµÇØ ÁÖ¼¼¿ä.");	
+				alert("ï¿½Ù½ï¿½ ï¿½Ãµï¿½ï¿½ï¿½ ï¿½Ö¼ï¿½ï¿½ï¿½.");	
 			}
 			
 		},
 		error : function(data, textStatus) {
-			alert("¿¡·¯°¡ ¹ß»ýÇß½À´Ï´Ù."+data);
+			alert("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß»ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½."+data);
 		},
 		complete : function(data, textStatus) {
-			//alert("ÀÛ¾÷À»¿Ï·á Çß½À´Ï´Ù");
+			//alert("ï¿½Û¾ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ ï¿½ß½ï¿½ï¿½Ï´ï¿½");
 			
 		}
 	}); //end ajax	
@@ -111,7 +109,7 @@ function fn_modify_goods(goods_id, attribute){
   function fn_addFile(){
 	  $("#d_file").append("<br>"+"<input  type='file' name='detail_image"+cnt+"' id='detail_image"+cnt+"'  onchange=readURL(this,'previewImage"+cnt+"') />");
 	  $("#d_file").append("<img  id='previewImage"+cnt+"'   width=200 height=200  />");
-	  $("#d_file").append("<input  type='button' value='Ãß°¡'  onClick=addNewImageFile('detail_image"+cnt+"','${imageFileList[0].goods_id}','detail_image')  />");
+	  $("#d_file").append("<input  type='button' value='ï¿½ß°ï¿½'  onClick=addNewImageFile('detail_image"+cnt+"','${imageFileList[0].goods_id}','detail_image')  />");
 	  cnt++;
   }
   
@@ -131,7 +129,7 @@ function fn_modify_goods(goods_id, attribute){
         data: formData,
         type: 'POST',
 	      success: function(result){
-	         alert("ÀÌ¹ÌÁö¸¦ ¼öÁ¤Çß½À´Ï´Ù!");
+	         alert("ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½!");
 	       }
       });
   }
@@ -151,7 +149,7 @@ function fn_modify_goods(goods_id, attribute){
 	                  data: formData,
 	                  type: 'post',
 	                  success: function(result){
-	                      alert("ÀÌ¹ÌÁö¸¦ ¼öÁ¤Çß½À´Ï´Ù!");
+	                      alert("ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½!");
 	                  }
 	          });
 	  }
@@ -161,20 +159,20 @@ function fn_modify_goods(goods_id, attribute){
 
       	$.ajax({
     		type : "post",
-    		async : true, //falseÀÎ °æ¿ì µ¿±â½ÄÀ¸·Î Ã³¸®ÇÑ´Ù.
+    		async : true, //falseï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Ã³ï¿½ï¿½ï¿½Ñ´ï¿½.
     		url : "${contextPath}/admin/goods/removeGoodsImage.do",
     		data: {goods_id:goods_id,
      	         image_id:image_id,
      	         imageFileName:imageFileName},
     		success : function(data, textStatus) {
-    			alert("ÀÌ¹ÌÁö¸¦ »èÁ¦Çß½À´Ï´Ù!!");
+    			alert("ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½!!");
                 tr.style.display = 'none';
     		},
     		error : function(data, textStatus) {
-    			alert("¿¡·¯°¡ ¹ß»ýÇß½À´Ï´Ù."+textStatus);
+    			alert("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ß»ï¿½ï¿½ß½ï¿½ï¿½Ï´ï¿½."+textStatus);
     		},
     		complete : function(data, textStatus) {
-    			//alert("ÀÛ¾÷À»¿Ï·á Çß½À´Ï´Ù");
+    			//alert("ï¿½Û¾ï¿½ï¿½ï¿½ï¿½Ï·ï¿½ ï¿½ß½ï¿½ï¿½Ï´ï¿½");
     			
     		}
     	}); //end ajax	
@@ -185,108 +183,108 @@ function fn_modify_goods(goods_id, attribute){
 <BODY>
 <form  name="frm_mod_goods"  method=post >
 <DIV class="clear"></DIV>
-	<!-- ³»¿ë µé¾î °¡´Â °÷ -->
+	<!-- ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ -->
 	<DIV id="container">
 		<UL class="tabs">
-			<li><A href="#tab1">»óÇ°Á¤º¸</A></li>
-			<li><A href="#tab2">»óÇ°¸ñÂ÷</A></li>
-			<li><A href="#tab3">»óÇ°ÀúÀÚ¼Ò°³</A></li>
-			<li><A href="#tab4">»óÇ°¼Ò°³</A></li>
-			<li><A href="#tab5">ÃâÆÇ»ç »óÇ° Æò°¡</A></li>
-			<li><A href="#tab6">ÃßÃµ»ç</A></li>
-			<li><A href="#tab7">»óÇ°ÀÌ¹ÌÁö</A></li>
+			<li><A href="#tab1">ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½</A></li>
+			<li><A href="#tab2">ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½</A></li>
+			<li><A href="#tab3">ï¿½ï¿½Ç°ï¿½ï¿½ï¿½Ú¼Ò°ï¿½</A></li>
+			<li><A href="#tab4">ï¿½ï¿½Ç°ï¿½Ò°ï¿½</A></li>
+			<li><A href="#tab5">ï¿½ï¿½ï¿½Ç»ï¿½ ï¿½ï¿½Ç° ï¿½ï¿½</A></li>
+			<li><A href="#tab6">ï¿½ï¿½Ãµï¿½ï¿½</A></li>
+			<li><A href="#tab7">ï¿½ï¿½Ç°ï¿½Ì¹ï¿½ï¿½ï¿½</A></li>
 		</UL>
 		<DIV class="tab_container">
 			<DIV class="tab_content" id="tab1">
 				<table >
 			<tr >
-				<td width=200 >»óÇ°ºÐ·ù</td>
+				<td width=200 >ï¿½ï¿½Ç°ï¿½Ð·ï¿½</td>
 				<td width=500>
 				  <select name="goods_sort">
 					<c:choose>
-				      <c:when test="${goods.goods_sort=='ÄÄÇ»ÅÍ¿Í ÀÎÅÍ³Ý' }">
-						<option value="ÄÄÇ»ÅÍ¿Í ÀÎÅÍ³Ý" selected>ÄÄÇ»ÅÍ¿Í ÀÎÅÍ³Ý </option>
-				  	    <option value="µðÁöÅÐ ±â±â">µðÁöÅÐ ±â±â  </option>
+				      <c:when test="${goods.goods_sort=='ï¿½ï¿½Ç»ï¿½Í¿ï¿½ ï¿½ï¿½ï¿½Í³ï¿½' }">
+						<option value="ï¿½ï¿½Ç»ï¿½Í¿ï¿½ ï¿½ï¿½ï¿½Í³ï¿½" selected>ï¿½ï¿½Ç»ï¿½Í¿ï¿½ ï¿½ï¿½ï¿½Í³ï¿½ </option>
+				  	    <option value="ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½">ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½  </option>
 				  	  </c:when>
-				  	  <c:when test="${goods.goods_sort=='µðÁöÅÐ ±â±â' }">
-						<option value="ÄÄÇ»ÅÍ¿Í ÀÎÅÍ³Ý" >ÄÄÇ»ÅÍ¿Í ÀÎÅÍ³Ý </option>
-				  	    <option value="µðÁöÅÐ ±â±â" selected>µðÁöÅÐ ±â±â  </option>
+				  	  <c:when test="${goods.goods_sort=='ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½' }">
+						<option value="ï¿½ï¿½Ç»ï¿½Í¿ï¿½ ï¿½ï¿½ï¿½Í³ï¿½" >ï¿½ï¿½Ç»ï¿½Í¿ï¿½ ï¿½ï¿½ï¿½Í³ï¿½ </option>
+				  	    <option value="ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½" selected>ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½  </option>
 				  	  </c:when>
 				  	</c:choose>
 					</select>
 				</td>
 				<td >
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_sort')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_sort')"/>
 				</td>
 			</tr>
 			<tr >
-				<td >»óÇ°ÀÌ¸§</td>
+				<td >ï¿½ï¿½Ç°ï¿½Ì¸ï¿½</td>
 				<td><input name="goods_title" type="text" size="40"  value="${goods.goods_title }"/></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_title')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_title')"/>
 				</td>
 			</tr>
 			
 			<tr>
-				<td >ÀúÀÚ</td>
+				<td >ï¿½ï¿½ï¿½ï¿½</td>
 				<td><input name="goods_writer" type="text" size="40" value="${goods.goods_writer }" /></td>
 								<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_writer')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_writer')"/>
 				</td>
 				
 			</tr>
 			<tr>
-				<td >ÃâÆÇ»ç</td>
+				<td >ï¿½ï¿½ï¿½Ç»ï¿½</td>
 				<td><input name="goods_publisher" type="text" size="40" value="${goods.goods_publisher }" /></td>
 			     <td>
-				  <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_publisher')"/>
+				  <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_publisher')"/>
 				</td>
 				
 			</tr>
 			<tr>
-				<td >»óÇ°Á¤°¡</td>
+				<td >ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½</td>
 				<td><input name="goods_price" type="text" size="40" value="${goods.goods_price }" /></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_price')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_price')"/>
 				</td>
 				
 			</tr>
 			
 			<tr>
-				<td >»óÇ°ÆÇ¸Å°¡°Ý</td>
+				<td >ï¿½ï¿½Ç°ï¿½Ç¸Å°ï¿½ï¿½ï¿½</td>
 				<td><input name="goods_sales_price" type="text" size="40" value="${goods.goods_sales_price }" /></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_sales_price')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_sales_price')"/>
 				</td>
 				
 			</tr>
 			
 			
 			<tr>
-				<td >»óÇ° ±¸¸Å Æ÷ÀÎÆ®</td>
+				<td >ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®</td>
 				<td><input name="goods_point" type="text" size="40" value="${goods.goods_point }" /></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_point')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_point')"/>
 				</td>
 
 			</tr>
 
 			<tr>
-				<td >»óÇ°ÃâÆÇÀÏ</td>
+				<td >ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½</td>
 				<td>
 				  <input  name="goods_published_date"  type="date"  value="${goods.goods_published_date }" />
 				</td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_published_date')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_published_date')"/>
 				</td>
 
 			</tr>
 			
 			<tr>
-				<td >»óÇ° ÃÑ ÆäÀÌÁö¼ö</td>
+				<td >ï¿½ï¿½Ç° ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½</td>
 				<td><input name="goods_total_page" type="text" size="40"  value="${goods.goods_total_page }"/></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_total_page"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_total_page')" />
 				</td>
 
 			</tr>
@@ -295,44 +293,44 @@ function fn_modify_goods(goods_id, attribute){
 				<td >ISBN</td>
 				<td><input name="goods_isbn" type="text" size="40" value="${goods.goods_isbn }" /></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_isbn')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_isbn')" />
 				</td>
 
 			</tr>
 			<tr>
-				<td >»óÇ° ¹è¼Ûºñ</td>
+				<td >ï¿½ï¿½Ç° ï¿½ï¿½Ûºï¿½</td>
 				<td><input name="goods_delivery_price" type="text" size="40"  value="${goods.goods_delivery_price }"/></td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_delivery_price')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_delivery_price')"/>
 				</td>
 
 			</tr>
 			<tr>
-				<td >»óÇ° µµÂø ¿¹Á¤ÀÏ</td>
+				<td >ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½</td>
 				<td>
 				  <input name="goods_delivery_date" type="date"  value="${goods.goods_delivery_date }" />
 				  </td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_delivery_date')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_delivery_date')"/>
 				</td>
 
 			</tr>
 			
 			<tr>
-				<td >»óÇ°Á¾·ù</td>
+				<td >ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½</td>
 				<td>
 				<select name="goods_status">
-				  <option value="bestseller"  >º£½ºÆ®¼¿·¯</option>
-				  <option value="steadyseller" >½ºÅ×µð¼¿·¯</option>
-				  <option value="newbook" >½Å°£</option>
-				  <option value="on_sale" >ÆÇ¸ÅÁß</option>
-				  <option value="buy_out"  selected>Ç°Àý</option>
-				  <option value="out_of_print" >ÀýÆÇ</option>
+				  <option value="bestseller"  >ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ï¿½ï¿½</option>
+				  <option value="steadyseller" >ï¿½ï¿½ï¿½×µð¼¿·ï¿½</option>
+				  <option value="newbook" >ï¿½Å°ï¿½</option>
+				  <option value="on_sale" >ï¿½Ç¸ï¿½ï¿½ï¿½</option>
+				  <option value="buy_out"  selected>Ç°ï¿½ï¿½</option>
+				  <option value="out_of_print" >ï¿½ï¿½ï¿½ï¿½</option>
 				</select>
 				<input  type="hidden" name="h_goods_status" value="${goods.goods_status }"/>
 				</td>
 				<td>
-				 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_status')"/>
+				 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_status')"/>
 				</td>
 			</tr>
 			<tr>
@@ -343,59 +341,59 @@ function fn_modify_goods(goods_id, attribute){
 				</table>	
 			</DIV>
 			<DIV class="tab_content" id="tab2">
-				<h4>Ã¥¸ñÂ÷</h4>
+				<h4>Ã¥ï¿½ï¿½ï¿½ï¿½</h4>
 				<table>	
 				<tr>
-					<td >»óÇ°¸ñÂ÷</td>
+					<td >ï¿½ï¿½Ç°ï¿½ï¿½ï¿½ï¿½</td>
 					<td><textarea  rows="100" cols="80" name="goods_contents_order">
 					  ${goods.goods_contents_order }
 					</textarea>
 					</td>
 					<td>
 					&nbsp;&nbsp;&nbsp;&nbsp;
-					 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_contents_order')"/>
+					 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_contents_order')"/>
 					</td>
 				</tr>
 				</table>	
 			</DIV>
 			<DIV class="tab_content" id="tab3">
-				<H4>»óÇ° ÀúÀÚ ¼Ò°³</H4>
+				<H4>ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½</H4>
 				<P>
 				 <table>
 	  				 <tr>
-						<td >»óÇ° ÀúÀÚ ¼Ò°³</td>
+						<td >ï¿½ï¿½Ç° ï¿½ï¿½ï¿½ï¿½ ï¿½Ò°ï¿½</td>
 						<td><textarea  rows="100" cols="80" name="goods_writer_intro">
 						  ${goods.goods_writer_intro }
 						</textarea>
 						</td>
 						<td>
 						&nbsp;&nbsp;&nbsp;&nbsp;
-						 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_writer_intro')"/>
+						 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_writer_intro')"/>
 						</td>
 				   </tr>
 			   </table>
 				</P>
 			</DIV>
 			<DIV class="tab_content" id="tab4">
-				<H4>»óÇ°¼Ò°³</H4>
+				<H4>ï¿½ï¿½Ç°ï¿½Ò°ï¿½</H4>
 				<P>
 				<table>
 					<tr>
-						<td>»óÇ°¼Ò°³</td>
+						<td>ï¿½ï¿½Ç°ï¿½Ò°ï¿½</td>
 						<td><textarea  rows="100" cols="80" name="goods_intro">
 						${goods.goods_intro }
 						</textarea>
 						</td>
 						<td>
 						&nbsp;&nbsp;&nbsp;&nbsp;
-						 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_intro')"/>
+						 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_intro')"/>
 						</td>
 					</tr>
 			    </table>
 				</P>
 			</DIV>
 			<DIV class="tab_content" id="tab5">
-				<H4>ÃâÆÇ»ç »óÇ° Æò°¡</H4>
+				<H4>ï¿½ï¿½ï¿½Ç»ï¿½ ï¿½ï¿½Ç° ï¿½ï¿½</H4>
 				<P>
 				<table>
 					<tr>
@@ -405,38 +403,38 @@ function fn_modify_goods(goods_id, attribute){
 						</td>
 						<td>
 						&nbsp;&nbsp;&nbsp;&nbsp;
-						 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_publisher_comment')"/>
+						 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_publisher_comment')"/>
 						</td>
 					</tr>
 			</table>
 				</P>
 			</DIV>
 			<DIV class="tab_content" id="tab6">
-				<H4>ÃßÃµ»ç</H4>
+				<H4>ï¿½ï¿½Ãµï¿½ï¿½</H4>
 				 <table>
 					 <tr>
-						<td>ÃßÃµ»ç</td>
+						<td>ï¿½ï¿½Ãµï¿½ï¿½</td>
 						<td><textarea  rows="100" cols="80" name="goods_recommendation">
 						  ${goods.goods_recommendation }
 						</textarea>
 						</td>
 						<td>
 						&nbsp;&nbsp;&nbsp;&nbsp;
-						 <input  type="button" value="¼öÁ¤¹Ý¿µ"  onClick="fn_modify_goods('${goods.goods_id }','goods_recommendation')"/>
+						 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½ï¿½Ý¿ï¿½"  onClick="fn_modify_goods('${goods.goods_id }','goods_recommendation')"/>
 						</td>
 					</tr>
 			    </table>
 			</DIV>
 			<DIV class="tab_content" id="tab7">
 			   <form id="FILE_FORM" method="post" enctype="multipart/form-data"  >
-				<h4>»óÇ°ÀÌ¹ÌÁö</h4>
+				<h4>ï¿½ï¿½Ç°ï¿½Ì¹ï¿½ï¿½ï¿½</h4>
 				 <table>
 					 <tr>
 					<c:forEach var="item" items="${imageFileList }"  varStatus="itemNum">
 			        <c:choose>
 			            <c:when test="${item.fileType=='main_image' }">
 			              <tr>
-						    <td>¸ÞÀÎ ÀÌ¹ÌÁö</td>
+						    <td>ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½</td>
 						    <td>
 							  <input type="file"  id="main_image"  name="main_image"  onchange="readURL(this,'preview${itemNum.count}');" />
 						      <%-- <input type="text" id="image_id${itemNum.count }"  value="${item.fileName }" disabled  /> --%>
@@ -450,7 +448,7 @@ function fn_modify_goods(goods_id, attribute){
 						  &nbsp;&nbsp;&nbsp;&nbsp;
 						</td>
 						 <td>
-						 <input  type="button" value="¼öÁ¤"  onClick="modifyImageFile('main_image','${item.goods_id}','${item.image_id}','${item.fileType}')"/>
+						 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½"  onClick="modifyImageFile('main_image','${item.goods_id}','${item.image_id}','${item.fileType}')"/>
 						</td> 
 					</tr>
 					<tr>
@@ -461,7 +459,7 @@ function fn_modify_goods(goods_id, attribute){
 			         </c:when>
 			         <c:otherwise>
 			           <tr  id="${itemNum.count-1}">
-						<td>»ó¼¼ ÀÌ¹ÌÁö${itemNum.count-1 }</td>
+						<td>ï¿½ï¿½ ï¿½Ì¹ï¿½ï¿½ï¿½${itemNum.count-1 }</td>
 						<td>
 							<input type="file" name="detail_image"  id="detail_image"   onchange="readURL(this,'preview${itemNum.count}');" />
 							<%-- <input type="text" id="image_id${itemNum.count }"  value="${item.fileName }" disabled  /> --%>
@@ -475,8 +473,8 @@ function fn_modify_goods(goods_id, attribute){
 						  &nbsp;&nbsp;&nbsp;&nbsp;
 						</td>
 						 <td>
-						 <input  type="button" value="¼öÁ¤"  onClick="modifyImageFile('detail_image','${item.goods_id}','${item.image_id}','${item.fileType}')"/>
-						  <input  type="button" value="»èÁ¦"  onClick="deleteImageFile('${item.goods_id}','${item.image_id}','${item.fileName}','${itemNum.count-1}')"/>
+						 <input  type="button" value="ï¿½ï¿½ï¿½ï¿½"  onClick="modifyImageFile('detail_image','${item.goods_id}','${item.image_id}','${item.fileType}')"/>
+						  <input  type="button" value="ï¿½ï¿½ï¿½ï¿½"  onClick="deleteImageFile('${item.goods_id}','${item.image_id}','${item.fileName}','${itemNum.count-1}')"/>
 						</td> 
 					</tr>
 					<tr>
@@ -497,7 +495,7 @@ function fn_modify_goods(goods_id, attribute){
 		   <tr>
 		     <td align=center colspan=2>
 		     
-		     <input   type="button" value="ÀÌ¹ÌÁöÆÄÀÏÃß°¡ÇÏ±â"  onClick="fn_addFile()"  />
+		     <input   type="button" value="ï¿½Ì¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß°ï¿½ï¿½Ï±ï¿½"  onClick="fn_addFile()"  />
 		   </td>
 		</tr> 
 	</table>

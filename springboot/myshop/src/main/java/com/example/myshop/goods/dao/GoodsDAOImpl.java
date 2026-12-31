@@ -10,13 +10,12 @@ import org.springframework.stereotype.Repository;
 import com.example.myshop.goods.vo.GoodsVO;
 import com.example.myshop.goods.vo.ImageFileVO;
 
+import lombok.RequiredArgsConstructor;
+
 @Repository("goodsDAO")
+@RequiredArgsConstructor
 public class GoodsDAOImpl  implements GoodsDAO{
 	private final SqlSession sqlSession;
-
-	GoodsDAOImpl(SqlSession sqlSession) {
-		this.sqlSession = sqlSession;
-	}
 
 	@Override
 	public List<GoodsVO> selectGoodsList(String goodsStatus ) throws DataAccessException {

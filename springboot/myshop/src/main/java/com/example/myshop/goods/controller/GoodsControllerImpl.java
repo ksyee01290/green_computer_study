@@ -19,23 +19,19 @@ import com.example.myshop.goods.vo.GoodsVO;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import lombok.RequiredArgsConstructor;
 import tools.jackson.databind.ObjectMapper;
 
 @Controller("goodsController")
+@RequiredArgsConstructor
 @RequestMapping(value="/goods")
 public class GoodsControllerImpl extends BaseController   implements GoodsController {
 	private final GoodsService goodsService;
 
     private final ObjectMapper objectMapper;
-
-	GoodsControllerImpl(GoodsService goodsService, ObjectMapper objectMapper) {
-		this.goodsService = goodsService;
-		this.objectMapper = objectMapper;
-	}
 	
 	@RequestMapping(value="/goodsDetail.do" ,method = RequestMethod.GET)
-	public ModelAndView goodsDetail(@RequestParam("goods_id") String goods_id,
-			                       HttpServletRequest request, HttpServletResponse response) throws Exception {
+	public ModelAndView goodsDetail(@RequestParam("goods_id") String goods_id, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		String viewName=(String)request.getAttribute("viewName");
 		HttpSession session=request.getSession();
 		Map<?, ?> goodsMap=goodsService.goodsDetail(goods_id);
@@ -47,8 +43,7 @@ public class GoodsControllerImpl extends BaseController   implements GoodsContro
 	}
 	
 	@RequestMapping(value="/keywordSearch.do",method = RequestMethod.GET,produces = "application/text; charset=utf8")
-	public @ResponseBody String  keywordSearch(@RequestParam("keyword") String keyword,
-			                                  HttpServletRequest request, HttpServletResponse response) throws Exception{
+	public @ResponseBody String  keywordSearch(@RequestParam("keyword") String keyword, HttpServletRequest request, HttpServletResponse response) throws Exception{
 		response.setContentType("text/html;charset=utf-8");
 		response.setCharacterEncoding("utf-8");
 		//System.out.println(keyword);
@@ -68,8 +63,7 @@ public class GoodsControllerImpl extends BaseController   implements GoodsContro
 	}
 	
 	@RequestMapping(value="/searchGoods.do" ,method = RequestMethod.GET)
-	public ModelAndView searchGoods(@RequestParam("searchWord") String searchWord,
-			                       HttpServletRequest request, HttpServletResponse response) throws Exception{
+	public ModelAndView searchGoods(@RequestParam("searchWord") String searchWord, HttpServletRequest request, HttpServletResponse response) throws Exception{
 		String viewName=(String)request.getAttribute("viewName");
 		List<GoodsVO> goodsList=goodsService.searchGoods(searchWord);
 		ModelAndView mav = new ModelAndView(viewName);

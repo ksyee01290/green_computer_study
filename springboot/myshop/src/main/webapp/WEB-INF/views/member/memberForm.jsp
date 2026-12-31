@@ -1,7 +1,5 @@
-<%@ page language="java" contentType="text/html; charset=utf-8"
-	pageEncoding="utf-8"
-	isELIgnored="false"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ page language="java" contentType="text/html; charset=utf-8" pageEncoding="utf-8" isELIgnored="false"%>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <c:set var="contextPath"  value="${pageContext.request.contextPath}"  />
 <!DOCTYPE html >
 <html>
@@ -80,7 +78,7 @@ function fn_overlapped(){
        	    $('#btnOverlapped').prop("disabled", true);
        	    $('#_member_id').prop("disabled", true);
        	    $('#member_id').val(_id);
-          }else{
+          }else{	
         	  alert("사용할 수 없는 ID입니다.");
           }
        },

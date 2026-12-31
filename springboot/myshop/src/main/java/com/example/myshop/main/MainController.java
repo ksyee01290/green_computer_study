@@ -3,10 +3,8 @@ package com.example.myshop.main;
 import java.util.List;
 import java.util.Map;
 
-import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.example.myshop.common.base.BaseController;
@@ -17,8 +15,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@Controller("mainController")
-@EnableAspectJAutoProxy
+@Controller
 public class MainController extends BaseController {
 	
 	private final GoodsService goodsService;
@@ -27,7 +24,7 @@ public class MainController extends BaseController {
 		this.goodsService = goodsService;
 	}
 
-	@RequestMapping(value= "/main/main.do" ,method={RequestMethod.POST,RequestMethod.GET})
+	@GetMapping(value= "/main/main.do")
 	public ModelAndView main(HttpServletRequest request, HttpServletResponse response) throws Exception{
 		HttpSession session;
 		ModelAndView mav=new ModelAndView();
